@@ -73,6 +73,27 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
+### In github Workspace
+
+```bash
+# Install Python 3.12 and venv
+sudo apt update
+sudo apt install -y python3.12 python3.12-venv python3.12-dev
+
+# Create virtual environment
+python3.12 -m venv .venv
+
+# Activate it
+source .venv/bin/activate
+
+# Upgrade pip
+python -m pip install --upgrade pip
+
+# Install requirements
+pip install -r requirements.txt
+```
+
+
 Streamlit prints a local URL (normally `http://localhost:8501`) to open in a
 browser. Keep the terminal running while using the app. To stop it, press
 Ctrl+C.
