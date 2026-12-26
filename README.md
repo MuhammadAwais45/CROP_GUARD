@@ -13,10 +13,6 @@ diagnoses. Review the mobile-app status notes below before using that client.
 
 
 
-The screenshot shows the mobile client interface. Mobile predictions require
-internet access: the client sends the selected image to the Hetzner-hosted
-inference app, then displays the returned plant and disease prediction.
-
 ## Web app flow
 
 ![Plant and crop disease detection flowchart](flowchart.png)
