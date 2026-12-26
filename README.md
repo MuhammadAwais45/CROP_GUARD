@@ -5,8 +5,8 @@ CropGuard is a plant-disease project with two user interfaces:
 - **Streamlit web app** (`app.py`): runs the trained Keras models locally and
   recognizes 15 plant types followed by crop-specific disease classification.
 - **React Native mobile app** (`MOBILE_APP/`): an Android client with a camera
-  and photo picker. Its current screen sends images to a configured hosted
-  Hugging Face API; it is not currently an offline inference app.
+  and photo picker. It sends leaf images to the inference app hosted on
+  Hetzner and displays the prediction response returned by that service.
 
 The included model scores are estimates, not definitive agricultural
 diagnoses. Review the mobile-app status notes below before using that client.
@@ -15,11 +15,9 @@ diagnoses. Review the mobile-app status notes below before using that client.
 
 ![PlantDoc AI mobile app screenshot](app_screen.jpeg)
 
-The screenshot shows the client interface. Although the screen text says
-"offline", the current `MOBILE_APP/App.js` analysis path calls
-`MOBILE_APP/src/services/apiService.js`, which uploads the selected image to a
-hosted API. Internet access is required for mobile predictions, and the image
-is sent off-device.
+The screenshot shows the mobile client interface. Mobile predictions require
+internet access: the client sends the selected image to the Hetzner-hosted
+inference app, then displays the returned plant and disease prediction.
 
 ## Web app flow
 
@@ -120,9 +118,11 @@ and camera capture, displays a preview, and shows a prediction result.
 
 Important differences from the web app:
 
-- The current main screen calls the configured Hugging Face Space API through
-  `src/services/apiService.js`. That service uploads the photo, so this path
-  requires a network connection and sends the image to the hosted service.
+- The mobile flow is client-to-server: the app sends the selected photo to the
+  inference app hosted on Hetzner. That service processes the request and
+  returns plant, condition, status, and confidence information for the mobile
+  app to display. This path requires a network connection; the image leaves
+  the device.
 - Native TensorFlow Lite code and model assets are also present. The local
   model assets cover a nine-crop subset, and `src/services/predictionService.js`
   contains a TFLite prediction pipeline; the current `App.js` screen does not
@@ -289,10 +289,10 @@ checked-in native module and model assets.
 ## Privacy and limitations
 
 The Streamlit web app loads models locally on the machine running Streamlit.
-The current React Native API path uploads selected images to the configured
-hosted Hugging Face service; do not use it for private images unless that
-service's data handling is acceptable. The bundled TFLite assets are not
-currently called by the main React Native screen.
+The React Native app sends selected images to the Hetzner-hosted inference
+service; do not use it for private images unless that service's data handling
+is acceptable. The bundled TFLite assets are not currently called by the main
+React Native screen.
 
 Both model outputs can be affected by image quality, lighting, backgrounds,
 camera differences, and crops or conditions not represented in training data.

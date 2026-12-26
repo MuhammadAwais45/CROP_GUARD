@@ -7,9 +7,10 @@ see the [top-level README](../README.md).
 ## Current prediction path
 
 The current `App.js` screen uses the camera/photo picker and sends selected
-images to the configured Hugging Face Space through `src/services/apiService.js`.
-This requires internet access and uploads the image to that remote service.
-The mobile app is therefore not currently offline, despite wording in the
+images to the inference app hosted on Hetzner through
+`src/services/apiService.js`. The Hetzner service processes the request and
+returns prediction details for the mobile app to display. This requires
+internet access and sends the image off-device, despite wording in the
 screenshot and some older integration notes.
 
 TensorFlow Lite model assets and a native Android inference module are also
