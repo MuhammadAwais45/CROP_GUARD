@@ -1,0 +1,37 @@
+PlantVillage Plant Classifier - Training Environment
+
+Notebook: full.ipynb
+Kernel: ml_gpu
+Python: 3.12.3
+
+Direct third-party libraries used
+---------------------------------
+TensorFlow: 2.20.0
+Keras (through tf.keras): 3.13.2
+NumPy: 2.3.5
+scikit-learn: 1.8.0
+Pillow: 12.0.0
+ipywidgets: 8.1.9
+IPython: 9.10.0
+
+Python standard-library modules used
+------------------------------------
+collections (Counter)
+csv
+html
+io
+json
+pathlib (Path)
+random
+
+GPU runtime packages available in this kernel
+----------------------------------------------
+nvidia-cuda-runtime-cu12: 12.6.77
+nvidia-cudnn-cu12: 9.10.2.21
+nvidia-cublas-cu12: 12.6.4.1
+
+Training hardware observed
+--------------------------
+NVIDIA GeForce RTX 3060
+
+Versions were read from the selected ml_gpu notebook kernel package inventory on 2026-12-05.
