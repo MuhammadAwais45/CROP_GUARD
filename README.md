@@ -11,9 +11,7 @@ CropGuard is a plant-disease project with two user interfaces:
 The included model scores are estimates, not definitive agricultural
 diagnoses. Review the mobile-app status notes below before using that client.
 
-## Mobile app screenshot
 
-![PlantDoc AI mobile app screenshot](app_screen.jpeg)
 
 The screenshot shows the mobile client interface. Mobile predictions require
 internet access: the client sends the selected image to the Hetzner-hosted
